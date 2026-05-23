@@ -1,0 +1,40 @@
+{
+  "menu": [
+    {
+      "name": "Dashboards",
+      "icon": "menu-icon tf-icons ti ti-smart-home",
+      "slug": "dashboard",
+      "url" : "/dashboard",
+      "role": "Both"
+    },
+    {
+      "name": "Users",
+      "url" : "admin/users/manage",
+      "icon": "menu-icon tf-icons ti ti-users",
+      "slug": "admin.users.manage",
+      "role": "Admin"
+    },
+    {
+      "name": "Users Uploads",
+      "url" : "admin/uploads/manage",
+      "icon": "menu-icon tf-icons ti ti-settings",
+      "slug": "admin.uploads.manage",
+      "role": "Admin"
+    },
+    {
+      "name": "Image Conversion",
+      "url" : "conversion/images",
+      "icon": "menu-icon tf-icons ti ti-photo",
+      "slug": "conversion.images.manage",
+      "role": "User"
+    },
+    {
+      "name": "Video Conversion",
+      "url" : "conversion/videos",
+      "icon": "menu-icon tf-icons ti ti-video",
+      "slug": "conversion.videos.manage",
+      "role": "User"
+    }
+
+  ]
+}
