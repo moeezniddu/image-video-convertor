@@ -1,64 +1,277 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400"></a></p>
+# 🎬 Image & Video Converter
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel-based web application for converting, processing, and managing images and videos. Built with a rich set of packages including FFmpeg integration, Spatie Media Library, role-based permissions, and a Dockerized development environment.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Features
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Image conversion & processing** — resize, crop, and convert images using Intervention Image
+- **Video conversion** — transcode and process video files via FFmpeg (pbmedia/laravel-ffmpeg)
+- **Media library** — manage uploaded files with Spatie Laravel Media Library
+- **Role-based access control** — user permissions managed via Spatie Laravel Permission
+- **Interactive data tables** — powered by Yajra DataTables
+- **Authentication** — Laravel UI with Sanctum API token support
+- **SweetAlert notifications** — clean modal-based user feedback
+- **Dockerized environment** — Laravel Sail with MySQL 8.0 for consistent dev setup
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 🧰 Requirements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Requirement | Version |
+|---|---|
+| PHP | ^8.0.2 |
+| Composer | ^2.x |
+| Node.js & NPM | ^16.x or later |
+| MySQL | 8.0 |
+| FFmpeg | Latest stable |
+| Docker & Docker Compose | (optional, for Sail) |
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🚀 Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+### Option 1 — Standard (local PHP environment)
 
-### Premium Partners
+**1. Clone the repository**
+```bash
+git clone https://github.com/moeezniddu/image-video-convertor.git
+cd image-video-convertor
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+**2. Install PHP dependencies**
+```bash
+composer install
+```
 
-## Contributing
+**3. Install Node dependencies**
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+**4. Set up environment file**
+```bash
+cp .env.example .env
+```
 
-## Code of Conduct
+**5. Generate application key**
+```bash
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**6. Configure your database**
 
-## Security Vulnerabilities
+Open `.env` and update the following values:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=image_video_convertor
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**7. Run database migrations and seeders**
+```bash
+php artisan migrate --seed
+```
 
-## License
+**8. Link the storage folder**
+```bash
+php artisan storage:link
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**9. Build frontend assets**
+```bash
+npm run dev
+```
+
+**10. Start the development server**
+```bash
+php artisan serve
+```
+
+The application will be available at `http://localhost:8000`.
+
+---
+
+### Option 2 — Docker (Laravel Sail)
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/moeezniddu/image-video-convertor.git
+cd image-video-convertor
+```
+
+**2. Copy the environment file**
+```bash
+cp .env.example .env
+```
+
+**3. Install Composer dependencies (without local PHP)**
+```bash
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php81-composer:latest \
+    composer install --ignore-platform-reqs
+```
+
+**4. Start Sail**
+```bash
+./vendor/bin/sail up -d
+```
+
+**5. Generate app key and run migrations**
+```bash
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+./vendor/bin/sail artisan storage:link
+```
+
+**6. Build frontend assets**
+```bash
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
+```
+
+The application will be available at `http://localhost`.
+
+---
+
+## ▶️ Running the Project
+
+| Command | Description |
+|---|---|
+| `php artisan serve` | Start the local dev server |
+| `npm run dev` | Build frontend assets (development) |
+| `npm run build` | Build frontend assets (production) |
+| `php artisan queue:work` | Start background job processing |
+| `php artisan storage:link` | Create the public storage symlink |
+
+---
+
+## 📁 Repository Structure
+
+```
+image-video-convertor/
+├── app/
+│   ├── Helpers/
+│   │   └── Helpers.php             # Global helper functions
+│   ├── Http/
+│   │   ├── Controllers/            # Application controllers
+│   │   └── Middleware/             # Custom middleware
+│   └── Models/                     # Eloquent models
+├── bootstrap/                      # Framework bootstrap files
+├── config/                         # Application configuration files
+├── database/
+│   ├── migrations/                 # Database migration files
+│   ├── factories/                  # Model factories for testing
+│   └── seeders/                    # Database seeders
+├── docker/
+│   └── 8.1/
+│       └── Dockerfile              # PHP 8.1 Docker image definition
+├── lang/                           # Language / translation files
+├── public/                         # Web root (index.php, assets)
+├── resources/
+│   ├── views/                      # Blade templates
+│   ├── js/                         # JavaScript source files
+│   └── css/                        # CSS/SCSS source files
+├── routes/
+│   ├── web.php                     # Web routes
+│   └── api.php                     # API routes
+├── storage/                        # Logs, cache, uploaded media
+├── tests/                          # Unit and feature tests
+├── .env.example                    # Example environment config
+├── composer.json                   # PHP dependencies
+├── docker-compose.yml              # Laravel Sail Docker setup
+├── package.json                    # Node.js dependencies
+├── vite.config.js                  # Vite bundler config
+└── webpack.mix.js                  # Laravel Mix config (legacy)
+```
+
+---
+
+## ⚙️ Key Environment Variables
+
+```env
+APP_NAME=ImageVideoConverter
+APP_ENV=local
+APP_KEY=                        # Generated via artisan key:generate
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=image_video_convertor
+DB_USERNAME=root
+DB_PASSWORD=
+
+# Media / FFmpeg
+FFMPEG_BINARIES=/usr/bin/ffmpeg
+FFPROBE_BINARIES=/usr/bin/ffprobe
+
+# Queue driver (use 'database' or 'redis' for video jobs)
+QUEUE_CONNECTION=sync
+
+# Storage
+FILESYSTEM_DISK=local
+```
+
+---
+
+## 📦 Key Packages
+
+| Package | Purpose |
+|---|---|
+| `intervention/image` | Image resizing, cropping, and conversion |
+| `pbmedia/laravel-ffmpeg` | Video processing via FFmpeg |
+| `spatie/laravel-medialibrary` | File/media management |
+| `spatie/laravel-permission` | Role and permission management |
+| `laravel/sanctum` | API token authentication |
+| `laravel/ui` | Auth scaffolding (login/register) |
+| `yajra/laravel-datatables` | Server-side DataTables |
+| `realrashid/sweet-alert` | SweetAlert modal notifications |
+
+---
+
+## 🧪 Running Tests
+
+```bash
+php artisan test
+```
+
+Or with PHPUnit directly:
+
+```bash
+./vendor/bin/phpunit
+```
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes: `git commit -m 'Add some feature'`
+4. Push to the branch: `git push origin feature/your-feature-name`
+5. Open a Pull Request
+
+Please make sure your code follows the existing style (`.styleci.yml` and `.prettierrc.json` are configured).
+
+---
+
+## 🛡️ Security
+
+If you discover a security vulnerability, please open a private issue or contact the repository owner directly. Do not disclose security issues publicly.
+
+---
+
+## 📄 License
+
+This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
